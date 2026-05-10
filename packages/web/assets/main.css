@@ -15,7 +15,9 @@ body {
   margin: 0;
   padding: 0;
   height: 100%;
-  font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  font-family: var(--font-family, "Inter", "SF Pro Text", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif);
+  font-feature-settings: "cv02", "cv03", "cv04", "tnum";
+  text-rendering: optimizeLegibility;
 }
 
 #main {
@@ -1150,7 +1152,7 @@ input, textarea, select {
   font-size: 28px;
   font-weight: 700;
   line-height: 1.2;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
 }
 
 .page-subtitle {
@@ -1234,7 +1236,7 @@ input, textarea, select {
   word-break: break-all;
   overflow-wrap: anywhere;
   color: var(--text-primary);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   background: rgba(0, 0, 0, 0.22);
   border: 1px solid var(--border-color);
   border-radius: 8px;
@@ -1344,26 +1346,27 @@ input, textarea, select {
 }
 
 .kc-api-table.table th {
-  padding: 16px 24px;
+  padding: 12px 18px;
   color: var(--text-tertiary);
   font-size: 12px;
-  letter-spacing: 0.5px;
-  background: rgba(255, 255, 255, 0.02);
+  letter-spacing: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-tertiary) 58%, transparent), transparent);
 }
 
 .kc-api-table.table td {
-  padding: 16px 24px;
-  color: var(--text-primary);
-  font-size: 14px;
+  padding: 14px 18px;
+  color: color-mix(in srgb, var(--text-primary) 92%, var(--text-secondary));
+  font-size: 13px;
 }
 
 .kc-api-table.table tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+  background: color-mix(in srgb, var(--bg-tertiary) 46%, transparent);
 }
 
 .kc-api-key-preview {
   color: var(--text-primary);
-  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   font-size: 13px;
   background: rgba(0, 0, 0, 0.2);
   border: 0;
@@ -1399,11 +1402,12 @@ input, textarea, select {
 
 .page-container {
   width: 100%;
-  gap: 24px;
+  gap: 20px;
 }
 
 .page-header {
-  min-height: 44px;
+  min-height: 40px;
+  padding-bottom: 2px;
 }
 
 .page-header > div:first-child {
@@ -1417,26 +1421,26 @@ input, textarea, select {
   max-width: 760px;
   margin: 6px 0 0;
   padding: 0;
-  color: var(--text-secondary);
-  font-size: 14px;
-  line-height: 1.65;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  line-height: 1.6;
 }
 
 .page-description::before {
-  width: 6px;
-  height: 6px;
+  width: 2px;
+  height: 18px;
   flex: 0 0 auto;
   content: "";
-  margin-top: 0.5rem;
-  background: linear-gradient(135deg, var(--color-primary), var(--color-accent-secondary));
+  margin-top: 2px;
+  background: var(--color-primary);
   border-radius: 999px;
-  opacity: 0.9;
+  opacity: 1;
 }
 
 .stats-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-  gap: 18px;
+  gap: 14px;
 }
 
 .stat-card,
@@ -1445,18 +1449,19 @@ input, textarea, select {
   color: var(--text-primary);
   background: var(--bg-card);
   border: 1px solid var(--border-color);
-  border-radius: 12px;
+  border-radius: 10px;
   box-shadow: none;
 }
 
 .stat-card {
-  padding: 22px;
-  transition: transform 0.18s ease, border-color 0.18s ease, background-color 0.18s ease;
+  padding: 18px;
+  background: color-mix(in srgb, var(--bg-card) 94%, var(--bg-tertiary));
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .stat-card:hover {
-  border-color: color-mix(in srgb, var(--color-primary) 34%, var(--border-color));
-  transform: translateY(-1px);
+  background: color-mix(in srgb, var(--bg-card) 88%, var(--bg-tertiary));
+  border-color: color-mix(in srgb, var(--color-primary) 28%, var(--border-color));
 }
 
 .stat-card .card-body,
@@ -1467,18 +1472,19 @@ input, textarea, select {
 .stat-title,
 .stat-label {
   margin: 0;
-  color: var(--text-secondary);
-  font-size: 14px;
+  color: var(--text-tertiary);
+  font-size: 12px;
   font-weight: 500;
+  letter-spacing: 0;
 }
 
 .stat-value {
-  margin: 8px 0 0;
+  margin: 10px 0 0;
   color: var(--text-primary);
-  font-size: clamp(24px, 3vw, 32px);
-  font-weight: 700;
+  font-size: 28px;
+  font-weight: 650;
   line-height: 1.15;
-  letter-spacing: -0.5px;
+  letter-spacing: 0;
 }
 
 .stat-description,
@@ -1509,7 +1515,7 @@ input, textarea, select {
 
 .section > .section-title,
 .card > .section-title {
-  padding: 20px 24px;
+  padding: 17px 20px;
   margin: 0;
   border-bottom: 1px solid var(--border-color);
 }
@@ -1518,19 +1524,19 @@ input, textarea, select {
 .card-title,
 .subsection-title {
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
-  letter-spacing: -0.01em;
+  letter-spacing: 0;
 }
 
 .card-header {
-  padding: 20px 24px;
+  padding: 17px 20px;
   background: transparent;
   border-bottom: 1px solid var(--border-color);
 }
 
 .card-body {
-  padding: 24px;
+  padding: 20px;
 }
 
 .card-footer {
@@ -1540,32 +1546,36 @@ input, textarea, select {
 
 .chart-container {
   min-height: 320px;
-  padding: 20px 24px 24px;
+  padding: 18px 20px 20px;
 }
 
 .table-container {
   width: 100%;
   overflow-x: auto;
   background: transparent;
+  border-radius: 10px;
 }
 
 .data-table,
 .table {
   width: 100%;
+  min-width: 680px;
   border-collapse: collapse;
+  font-variant-numeric: tabular-nums;
 }
 
 .data-table th,
 .table th {
-  padding: 16px 24px;
+  padding: 12px 18px;
   color: var(--text-tertiary);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.5px;
+  letter-spacing: 0;
   text-align: left;
   text-transform: uppercase;
   white-space: nowrap;
-  background: rgba(255, 255, 255, 0.02);
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-tertiary) 58%, transparent), transparent);
   border-bottom: 1px solid var(--border-color);
 }
 
@@ -1576,16 +1586,17 @@ input, textarea, select {
 
 .data-table td,
 .table td {
-  padding: 16px 24px;
-  color: var(--text-primary);
-  font-size: 14px;
+  padding: 14px 18px;
+  color: color-mix(in srgb, var(--text-primary) 92%, var(--text-secondary));
+  font-size: 13px;
+  line-height: 1.5;
   vertical-align: middle;
   border-bottom: 1px solid var(--border-color-light);
 }
 
 .data-table tbody tr:hover td,
 .table tbody tr:hover td {
-  background: rgba(255, 255, 255, 0.02);
+  background: color-mix(in srgb, var(--bg-tertiary) 46%, transparent);
 }
 
 [data-theme="light"] .data-table tbody tr:hover td,
@@ -1601,28 +1612,78 @@ input, textarea, select {
 .table-empty,
 .empty-state,
 .empty-text {
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   text-align: center;
 }
 
 .table-empty {
-  padding: 44px 24px;
+  padding: 0;
+  background:
+    linear-gradient(180deg, color-mix(in srgb, var(--bg-secondary) 58%, transparent), transparent);
 }
 
 .empty-state {
-  padding: 40px 24px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  padding: 34px 24px;
+  border-radius: 10px;
+}
+
+.table-empty-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 150px;
+  gap: 10px;
+  padding: 34px 20px;
+}
+
+.table-empty-mark,
+.empty-state::before {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  color: var(--text-disabled);
+  background: color-mix(in srgb, var(--bg-tertiary) 70%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+  font-size: 18px;
+  line-height: 1;
+}
+
+.empty-state::before {
+  content: "-";
+  margin-bottom: 10px;
+}
+
+.empty-state:has(.empty-icon)::before {
+  display: none;
+}
+
+.table-empty-text {
+  max-width: 360px;
+  color: var(--text-tertiary);
+  font-size: 13px;
+  line-height: 1.55;
 }
 
 .empty-icon {
   margin-bottom: 12px;
   color: var(--text-tertiary);
-  font-size: 28px;
+  font-size: 22px;
 }
 
 .empty-title {
   margin: 0;
   color: var(--text-primary);
-  font-size: 16px;
+  font-size: 15px;
   font-weight: 600;
 }
 
@@ -1630,7 +1691,7 @@ input, textarea, select {
   margin: 6px auto 0;
   max-width: 420px;
   color: var(--text-secondary);
-  font-size: 14px;
+  font-size: 13px;
 }
 
 .loading-state,
@@ -1779,7 +1840,7 @@ select.form-input:focus {
   font-size: clamp(22px, 3vw, 30px);
   font-weight: 750;
   line-height: 1.15;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 
 .profile-email {
@@ -1853,7 +1914,7 @@ select.form-input:focus {
 }
 
 .profile-mono {
-  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   overflow-wrap: anywhere;
 }
 
@@ -1913,7 +1974,7 @@ select.form-input:focus {
   color: var(--text-primary);
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .settings-section-description {
@@ -1955,7 +2016,7 @@ select.form-input:focus {
   color: var(--text-primary);
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .accounts-table-subtitle {
@@ -1978,7 +2039,7 @@ select.form-input:focus {
 }
 
 .accounts-table .table-empty {
-  padding: 56px 24px;
+  padding: 0;
 }
 
 .accounts-table th {
@@ -2010,12 +2071,12 @@ select.form-input:focus {
   color: var(--text-primary);
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .account-id {
   color: var(--text-tertiary);
-  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   font-size: 12px;
 }
 
@@ -2041,7 +2102,7 @@ select.form-input:focus {
   background: color-mix(in srgb, var(--bg-primary) 88%, black);
   border: 1px solid var(--border-color);
   border-radius: 8px;
-  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   font-size: 12px;
 }
 
@@ -2141,7 +2202,7 @@ select.form-input:focus {
 .account-rpm-current {
   font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 .account-rpm-divider,
@@ -2197,7 +2258,7 @@ select.form-input:focus {
   color: var(--text-primary);
   font-size: 16px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .pricing-table-subtitle {
@@ -2220,7 +2281,7 @@ select.form-input:focus {
 }
 
 .pricing-table .table-empty {
-  padding: 56px 24px;
+  padding: 0;
 }
 
 .pricing-table th {
@@ -2245,7 +2306,7 @@ select.form-input:focus {
   color: var(--text-primary);
   font-size: 15px;
   font-weight: 700;
-  letter-spacing: -0.02em;
+  letter-spacing: 0;
 }
 
 .pricing-model-id,
@@ -2257,7 +2318,7 @@ select.form-input:focus {
 }
 
 .pricing-model-id {
-  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
 }
 
 .pricing-provider-row {
@@ -2307,10 +2368,10 @@ select.form-input:focus {
 
 .pricing-amount-value {
   color: var(--text-primary);
-  font-family: "DM Mono", "SFMono-Regular", Consolas, monospace;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   font-size: 20px;
   font-weight: 800;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 .pricing-amount-meta {
@@ -2404,6 +2465,60 @@ select.form-input:focus {
   color: var(--text-primary);
   font-size: 14px;
   word-break: break-word;
+}
+
+.node-gateway-status-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 0;
+  margin-bottom: 18px;
+}
+
+.node-gateway-page .section > .stats-grid {
+  padding: 0 24px 24px;
+}
+
+.node-gateway-protocol-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: 14px;
+  padding: 0 16px 24px;
+}
+
+.node-gateway-protocol-item {
+  min-width: 0;
+  padding: 16px;
+  background: color-mix(in srgb, var(--bg-card) 82%, var(--bg-primary));
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.node-gateway-protocol-head {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-width: 0;
+  margin-bottom: 8px;
+}
+
+.node-gateway-method {
+  flex: 0 0 auto;
+  padding: 3px 7px;
+  color: var(--color-primary);
+  font-size: 12px;
+  font-weight: 700;
+  background: color-mix(in srgb, var(--color-primary) 12%, transparent);
+  border: 1px solid color-mix(in srgb, var(--color-primary) 24%, transparent);
+  border-radius: 6px;
+}
+
+.node-gateway-path {
+  min-width: 0;
+  overflow-wrap: anywhere;
+  color: var(--text-primary);
+  font-size: 13px;
 }
 
 .distribution-copy-value {
@@ -2679,7 +2794,7 @@ select.form-input:focus {
 }
 
 .dashboard-console {
-  gap: 20px;
+  gap: 18px;
 }
 
 .dashboard-console-header {
@@ -2697,39 +2812,29 @@ select.form-input:focus {
 .dashboard-stats-row {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  gap: 16px;
+  gap: 14px;
 }
 
 .dashboard-stat-card {
   position: relative;
-  min-height: 156px;
-  padding: 22px;
+  min-height: 144px;
+  padding: 18px;
   overflow: hidden;
   color: var(--text-primary);
-  background:
-    radial-gradient(circle at top right, rgba(255, 255, 255, 0.06), transparent 34%),
-    linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 92%, white 8%), var(--bg-card));
-  border: 1px solid color-mix(in srgb, var(--border-color) 84%, white 16%);
-  border-radius: 16px;
-  box-shadow: 0 14px 36px rgba(4, 10, 20, 0.08);
-  transition: transform 0.18s ease, border-color 0.18s ease, box-shadow 0.18s ease;
+  background: color-mix(in srgb, var(--bg-card) 94%, var(--bg-tertiary));
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: none;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .dashboard-stat-card::after {
-  position: absolute;
-  top: -26px;
-  right: -18px;
-  width: 88px;
-  height: 88px;
-  content: "";
-  opacity: 0.16;
-  border-radius: 999px;
+  display: none;
 }
 
 .dashboard-stat-card:hover {
-  border-color: color-mix(in srgb, var(--color-primary) 30%, var(--border-color));
-  box-shadow: 0 18px 42px rgba(4, 10, 20, 0.12);
-  transform: translateY(-2px);
+  background: color-mix(in srgb, var(--bg-card) 88%, var(--bg-tertiary));
+  border-color: color-mix(in srgb, var(--color-primary) 26%, var(--border-color));
 }
 
 .dashboard-stat-card-blue::after {
@@ -2760,14 +2865,14 @@ select.form-input:focus {
   display: inline-flex;
   align-items: center;
   justify-content: center;
-  width: 42px;
-  height: 42px;
+  width: 36px;
+  height: 36px;
   color: var(--text-primary);
   font-size: 15px;
   font-weight: 700;
-  background: rgba(255, 255, 255, 0.08);
-  border: 1px solid rgba(255, 255, 255, 0.08);
-  border-radius: 12px;
+  background: color-mix(in srgb, var(--bg-tertiary) 70%, transparent);
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
 }
 
 .dashboard-stat-card-blue .dashboard-stat-icon {
@@ -2791,20 +2896,20 @@ select.form-input:focus {
 }
 
 .dashboard-stat-kicker {
-  color: var(--text-secondary);
+  color: var(--text-tertiary);
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
 .dashboard-stat-value {
   color: var(--text-primary);
   font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
-  font-size: clamp(1.8rem, 2.6vw, 2.2rem);
-  font-weight: 700;
+  font-size: 31px;
+  font-weight: 650;
   line-height: 1.05;
-  letter-spacing: -0.04em;
+  letter-spacing: 0;
 }
 
 .dashboard-stat-meta {
@@ -2829,11 +2934,10 @@ select.form-input:focus {
 .dashboard-panel {
   overflow: hidden;
   color: var(--text-primary);
-  background:
-    linear-gradient(180deg, color-mix(in srgb, var(--bg-card) 94%, white 6%), var(--bg-card));
-  border: 1px solid color-mix(in srgb, var(--border-color) 88%, white 12%);
-  border-radius: 16px;
-  box-shadow: 0 14px 38px rgba(4, 10, 20, 0.06);
+  background: color-mix(in srgb, var(--bg-card) 96%, var(--bg-tertiary));
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+  box-shadow: none;
 }
 
 .dashboard-panel-primary {
@@ -2856,8 +2960,8 @@ select.form-input:focus {
   margin: 0;
   color: var(--text-primary);
   font-size: 15px;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-weight: 600;
+  letter-spacing: 0;
 }
 
 .dashboard-panel-copy {
@@ -2877,7 +2981,7 @@ select.form-input:focus {
   font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
-  background: color-mix(in srgb, var(--bg-secondary) 66%, transparent);
+  background: color-mix(in srgb, var(--bg-tertiary) 62%, transparent);
   border: 1px solid var(--border-color);
   border-radius: 999px;
 }
@@ -2899,12 +3003,9 @@ select.form-input:focus {
   position: relative;
   min-height: 238px;
   margin-top: 8px;
-  background:
-    linear-gradient(180deg, rgba(255, 255, 255, 0.02), transparent),
-    radial-gradient(circle at top, rgba(71, 132, 255, 0.09), transparent 56%),
-    color-mix(in srgb, var(--bg-secondary) 42%, transparent);
+  background: color-mix(in srgb, var(--bg-secondary) 62%, transparent);
   border: 1px solid color-mix(in srgb, var(--border-color) 72%, transparent);
-  border-radius: 20px;
+  border-radius: 10px;
 }
 
 .dashboard-trend-svg {
@@ -2953,7 +3054,7 @@ select.form-input:focus {
   fill: var(--text-primary);
   font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   font-size: 11px;
-  font-weight: 700;
+  font-weight: 600;
 }
 
 .dashboard-trend-labels {
@@ -2980,7 +3081,7 @@ select.form-input:focus {
   color: var(--text-tertiary);
   font-size: 11px;
   font-weight: 600;
-  letter-spacing: 0.03em;
+  letter-spacing: 0;
 }
 
 .dashboard-quick-links {
@@ -3077,7 +3178,7 @@ select.form-input:focus {
   color: var(--text-tertiary);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -3204,7 +3305,7 @@ select.form-input:focus {
   color: var(--text-tertiary);
   font-size: 11px;
   font-weight: 700;
-  letter-spacing: 0.08em;
+  letter-spacing: 0;
   text-transform: uppercase;
 }
 
@@ -3214,7 +3315,7 @@ select.form-input:focus {
   font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
   font-size: 20px;
   font-weight: 700;
-  letter-spacing: -0.03em;
+  letter-spacing: 0;
 }
 
 .dashboard-status-sub {

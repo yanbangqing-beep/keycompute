@@ -27,6 +27,7 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("nav.distribution_records", "分销记录");
     m.insert("nav.tenants", "租户管理");
     m.insert("nav.system", "系统诊断");
+    m.insert("nav.node_gateway", "节点网关");
     m.insert("nav.account_settings", "账户设置");
     m.insert("nav.settings", "系统设置");
     m.insert("nav.group.usage", "用量");
@@ -119,6 +120,7 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("page.system", "系统诊断");
     m.insert("page.account_settings", "账户设置");
     m.insert("page.settings", "系统设置");
+    m.insert("page.node_gateway", "节点网关");
     m.insert("page.not_found", "页面不存在");
 
     // ── 表单 ────────────────────────────────────
@@ -591,6 +593,59 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("system.degraded", "降级");
     m.insert("system.abnormal", "异常");
     m.insert("system.unknown", "未知");
+
+    m.insert(
+        "node_gateway.subtitle",
+        "管理本地节点接入、任务队列和 node: 模型执行路径。",
+    );
+    m.insert("node_gateway.runtime_status", "运行状态");
+    m.insert(
+        "node_gateway.runtime_desc",
+        "Node Gateway 依赖 Redis 队列、Postgres 状态表和节点会话 token。",
+    );
+    m.insert("node_gateway.enabled", "已启用");
+    m.insert("node_gateway.disabled", "未启用");
+    m.insert("node_gateway.nodes_total", "节点总数");
+    m.insert("node_gateway.nodes_total_desc", "已注册节点实例");
+    m.insert("node_gateway.nodes_online", "在线节点");
+    m.insert("node_gateway.nodes_online_desc", "可参与 node: 路由");
+    m.insert("node_gateway.tasks_active", "活跃任务");
+    m.insert("node_gateway.tasks_active_desc", "queued + leased");
+    m.insert("node_gateway.tasks_done", "成功任务");
+    m.insert("node_gateway.tasks_done_desc", "已返回结果");
+    m.insert("node_gateway.protocol_title", "协议入口");
+    m.insert(
+        "node_gateway.protocol_register",
+        "节点首次注册，使用 registration token 换取 session token。",
+    );
+    m.insert(
+        "node_gateway.protocol_heartbeat",
+        "刷新 session 可见性并上报当前可接收模型。",
+    );
+    m.insert("node_gateway.protocol_poll", "长轮询领取匹配模型的任务。");
+    m.insert(
+        "node_gateway.protocol_complete",
+        "提交任务结果，支持幂等重试。",
+    );
+    m.insert("node_gateway.nodes_title", "节点列表");
+    m.insert("node_gateway.tasks_title", "最近任务");
+    m.insert("node_gateway.no_nodes", "暂无注册节点");
+    m.insert("node_gateway.no_tasks", "暂无节点任务");
+    m.insert("node_gateway.node", "节点");
+    m.insert("node_gateway.models", "可接收模型");
+    m.insert("node_gateway.failures", "失败计数");
+    m.insert("node_gateway.heartbeat", "最近心跳");
+    m.insert("node_gateway.no_models", "暂无模型");
+    m.insert("node_gateway.assigned_node", "领取节点");
+    m.insert("node_gateway.deadline", "截止时间");
+    m.insert("node_gateway.status_online", "在线");
+    m.insert("node_gateway.status_offline", "离线");
+    m.insert("node_gateway.status_excluded", "已排除");
+    m.insert("node_gateway.task_queued", "排队中");
+    m.insert("node_gateway.task_leased", "执行中");
+    m.insert("node_gateway.task_succeeded", "成功");
+    m.insert("node_gateway.task_failed", "失败");
+    m.insert("node_gateway.task_expired", "已过期");
     m.insert("users.subtitle", "查看和管理平台所有注册用户");
     m.insert("users.search_placeholder", "搜索邮箱或用户名...");
     m.insert("users.empty", "暂无用户数据");

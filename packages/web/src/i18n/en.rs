@@ -27,6 +27,7 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("nav.distribution_records", "Distribution Records");
     m.insert("nav.tenants", "Tenants");
     m.insert("nav.system", "System");
+    m.insert("nav.node_gateway", "Node Gateway");
     m.insert("nav.account_settings", "Account Settings");
     m.insert("nav.settings", "Settings");
     m.insert("nav.group.usage", "Usage");
@@ -131,6 +132,7 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("page.system", "System Diagnostics");
     m.insert("page.account_settings", "Account Settings");
     m.insert("page.settings", "Settings");
+    m.insert("page.node_gateway", "Node Gateway");
     m.insert("page.not_found", "Page Not Found");
 
     // ── Form ────────────────────────────────────
@@ -709,6 +711,65 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("system.degraded", "Degraded");
     m.insert("system.abnormal", "Abnormal");
     m.insert("system.unknown", "Unknown");
+
+    m.insert(
+        "node_gateway.subtitle",
+        "Manage local node access, task queues, and the node: model execution path.",
+    );
+    m.insert("node_gateway.runtime_status", "Runtime Status");
+    m.insert(
+        "node_gateway.runtime_desc",
+        "Node Gateway relies on Redis queues, Postgres state tables, and node session tokens.",
+    );
+    m.insert("node_gateway.enabled", "Enabled");
+    m.insert("node_gateway.disabled", "Disabled");
+    m.insert("node_gateway.nodes_total", "Total Nodes");
+    m.insert("node_gateway.nodes_total_desc", "Registered node instances");
+    m.insert("node_gateway.nodes_online", "Online Nodes");
+    m.insert(
+        "node_gateway.nodes_online_desc",
+        "Eligible for node: routing",
+    );
+    m.insert("node_gateway.tasks_active", "Active Tasks");
+    m.insert("node_gateway.tasks_active_desc", "queued + leased");
+    m.insert("node_gateway.tasks_done", "Succeeded Tasks");
+    m.insert("node_gateway.tasks_done_desc", "Completed with responses");
+    m.insert("node_gateway.protocol_title", "Protocol Endpoints");
+    m.insert(
+        "node_gateway.protocol_register",
+        "Initial node registration; exchanges registration token for a session token.",
+    );
+    m.insert(
+        "node_gateway.protocol_heartbeat",
+        "Refreshes session visibility and reports currently accepted models.",
+    );
+    m.insert(
+        "node_gateway.protocol_poll",
+        "Long-polls for tasks matching accepted models.",
+    );
+    m.insert(
+        "node_gateway.protocol_complete",
+        "Submits task result with idempotent retry support.",
+    );
+    m.insert("node_gateway.nodes_title", "Nodes");
+    m.insert("node_gateway.tasks_title", "Recent Tasks");
+    m.insert("node_gateway.no_nodes", "No registered nodes");
+    m.insert("node_gateway.no_tasks", "No node tasks");
+    m.insert("node_gateway.node", "Node");
+    m.insert("node_gateway.models", "Accepted Models");
+    m.insert("node_gateway.failures", "Failures");
+    m.insert("node_gateway.heartbeat", "Last Heartbeat");
+    m.insert("node_gateway.no_models", "No models");
+    m.insert("node_gateway.assigned_node", "Assigned Node");
+    m.insert("node_gateway.deadline", "Deadline");
+    m.insert("node_gateway.status_online", "Online");
+    m.insert("node_gateway.status_offline", "Offline");
+    m.insert("node_gateway.status_excluded", "Excluded");
+    m.insert("node_gateway.task_queued", "Queued");
+    m.insert("node_gateway.task_leased", "Leased");
+    m.insert("node_gateway.task_succeeded", "Succeeded");
+    m.insert("node_gateway.task_failed", "Failed");
+    m.insert("node_gateway.task_expired", "Expired");
     m.insert(
         "users.subtitle",
         "View and manage all registered users on the platform",
