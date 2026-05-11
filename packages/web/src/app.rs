@@ -160,6 +160,7 @@ pub fn AppLayout() -> Element {
     let r_admin_tenants = Route::Tenants {}.to_string();
     let r_admin_system = Route::System {}.to_string();
     let r_admin_node_gateway = Route::NodeGateway {}.to_string();
+    let r_admin_monitoring = Route::Monitoring {}.to_string();
     let r_admin_system_settings = Route::Settings {}.to_string();
     let show_distribution_nav = public_settings_store.loaded()
         && !matches!(public_settings_store.distribution_enabled(), Some(false));
@@ -236,6 +237,12 @@ pub fn AppLayout() -> Element {
                     i18n.t("nav.node_gateway"),
                     r_admin_node_gateway,
                     NavIcon::Server,
+                )
+                .admin(),
+                NavItem::new(
+                    i18n.t("nav.monitoring"),
+                    r_admin_monitoring,
+                    NavIcon::Activity,
                 )
                 .admin(),
                 NavItem::new(

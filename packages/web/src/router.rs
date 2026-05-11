@@ -9,8 +9,8 @@ use crate::views::{
     distribution::DistributionOverview,
     payments::{PaymentsOverview, Recharge},
     shared::{
-        Accounts, DistributionRecords, NodeGateway, PaymentOrders, Pricing, Settings, System,
-        Tenants, Users,
+        Accounts, DistributionRecords, Monitoring, NodeGateway, PaymentOrders, Pricing, Settings,
+        System, Tenants, Users,
     },
     user::{UserProfile, UserSettings},
 };
@@ -67,6 +67,8 @@ pub enum Route {
             System {},
             #[route("/admin/node-gateway")]
             NodeGateway {},
+            #[route("/admin/monitoring")]
+            Monitoring {},
             #[route("/admin/settings")]
             Settings {},
         #[end_layout]

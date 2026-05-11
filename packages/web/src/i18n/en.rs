@@ -28,6 +28,7 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("nav.tenants", "Tenants");
     m.insert("nav.system", "System");
     m.insert("nav.node_gateway", "Node Gateway");
+    m.insert("nav.monitoring", "Monitoring");
     m.insert("nav.account_settings", "Account Settings");
     m.insert("nav.settings", "Settings");
     m.insert("nav.group.usage", "Usage");
@@ -133,6 +134,7 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("page.account_settings", "Account Settings");
     m.insert("page.settings", "Settings");
     m.insert("page.node_gateway", "Node Gateway");
+    m.insert("page.monitoring", "Monitoring");
     m.insert("page.not_found", "Page Not Found");
 
     // ── Form ────────────────────────────────────
@@ -770,6 +772,72 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("node_gateway.task_succeeded", "Succeeded");
     m.insert("node_gateway.task_failed", "Failed");
     m.insert("node_gateway.task_expired", "Expired");
+    m.insert(
+        "monitoring.subtitle",
+        "Trace gateway-to-node request lifecycles, node health, and usage logging state.",
+    );
+    m.insert("monitoring.control_plane", "Execution Overview");
+    m.insert(
+        "monitoring.control_plane_desc",
+        "Read-only aggregation from node_tasks, nodes, node_sessions, and usage_logs.",
+    );
+    m.insert("monitoring.read_only", "Read-only");
+    m.insert("monitoring.online_nodes", "Online Nodes");
+    m.insert("monitoring.online_nodes_desc", "Available for scheduling");
+    m.insert("monitoring.active_tasks", "Active Tasks");
+    m.insert(
+        "monitoring.active_tasks_desc",
+        "Queued or leased node tasks",
+    );
+    m.insert("monitoring.succeeded_tasks", "Succeeded Tasks");
+    m.insert("monitoring.succeeded_tasks_desc", "Completed by nodes");
+    m.insert("monitoring.avg_latency", "Avg Duration");
+    m.insert("monitoring.avg_latency_desc", "queued to finished");
+    m.insert("monitoring.flow_title", "Gateway + Node Flow");
+    m.insert("monitoring.flow_gateway", "Gateway Intake");
+    m.insert(
+        "monitoring.flow_gateway_desc",
+        "OpenAI-compatible endpoint detects node: models and creates requests.",
+    );
+    m.insert("monitoring.flow_queue", "Task Queue");
+    m.insert(
+        "monitoring.flow_queue_desc",
+        "Requests are written to node_tasks and wait for matching nodes.",
+    );
+    m.insert("monitoring.flow_node", "Node Execution");
+    m.insert(
+        "monitoring.flow_node_desc",
+        "Nodes poll for leases, execute tasks, and complete them.",
+    );
+    m.insert("monitoring.flow_usage", "Usage Logging");
+    m.insert(
+        "monitoring.flow_usage_desc",
+        "Successful responses correlate with usage_logs for billing and audit.",
+    );
+    m.insert("monitoring.health_title", "Node Health");
+    m.insert("monitoring.no_nodes", "No node health data");
+    m.insert("monitoring.active", "Active");
+    m.insert("monitoring.succeeded", "Succeeded");
+    m.insert("monitoring.failed", "Failed");
+    m.insert("monitoring.traces_title", "Recent Traces");
+    m.insert("monitoring.no_traces", "No gateway/node traces yet");
+    m.insert("monitoring.records_title", "Trace Details");
+    m.insert("monitoring.request", "Request");
+    m.insert("monitoring.node", "Node");
+    m.insert("monitoring.duration", "Duration");
+    m.insert("monitoring.tokens", "Tokens");
+    m.insert("monitoring.queued_at", "Queued At");
+    m.insert("monitoring.task", "Task");
+    m.insert("monitoring.lease", "Lease");
+    m.insert("monitoring.stage_queued", "Queued");
+    m.insert("monitoring.stage_claimed", "Claimed");
+    m.insert("monitoring.stage_finished", "Finished");
+    m.insert("monitoring.stage_usage", "Usage");
+    m.insert("monitoring.submissions", "Submissions");
+    m.insert("monitoring.amount", "Amount");
+    m.insert("monitoring.total_usage_logs", "Usage logs");
+    m.insert("monitoring.total_node_tasks", "Node tasks");
+    m.insert("monitoring.failed_tasks", "Failed tasks");
     m.insert(
         "users.subtitle",
         "View and manage all registered users on the platform",

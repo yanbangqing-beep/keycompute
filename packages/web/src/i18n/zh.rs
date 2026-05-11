@@ -28,6 +28,7 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("nav.tenants", "租户管理");
     m.insert("nav.system", "系统诊断");
     m.insert("nav.node_gateway", "节点网关");
+    m.insert("nav.monitoring", "监控追踪");
     m.insert("nav.account_settings", "账户设置");
     m.insert("nav.settings", "系统设置");
     m.insert("nav.group.usage", "用量");
@@ -121,6 +122,7 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("page.account_settings", "账户设置");
     m.insert("page.settings", "系统设置");
     m.insert("page.node_gateway", "节点网关");
+    m.insert("page.monitoring", "监控追踪");
     m.insert("page.not_found", "页面不存在");
 
     // ── 表单 ────────────────────────────────────
@@ -646,6 +648,69 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("node_gateway.task_succeeded", "成功");
     m.insert("node_gateway.task_failed", "失败");
     m.insert("node_gateway.task_expired", "已过期");
+    m.insert(
+        "monitoring.subtitle",
+        "追踪 gateway 到 node 的请求生命周期、节点健康和用量落账状态。",
+    );
+    m.insert("monitoring.control_plane", "执行链路概览");
+    m.insert(
+        "monitoring.control_plane_desc",
+        "基于现有 node_tasks、nodes、node_sessions 和 usage_logs 聚合，只读展示运行态。",
+    );
+    m.insert("monitoring.read_only", "只读");
+    m.insert("monitoring.online_nodes", "在线节点");
+    m.insert("monitoring.online_nodes_desc", "当前可参与调度");
+    m.insert("monitoring.active_tasks", "活跃任务");
+    m.insert("monitoring.active_tasks_desc", "排队或执行中的节点任务");
+    m.insert("monitoring.succeeded_tasks", "成功任务");
+    m.insert("monitoring.succeeded_tasks_desc", "已由节点返回结果");
+    m.insert("monitoring.avg_latency", "平均耗时");
+    m.insert("monitoring.avg_latency_desc", "queued 到 finished");
+    m.insert("monitoring.flow_title", "Gateway + Node 流程");
+    m.insert("monitoring.flow_gateway", "Gateway 接入");
+    m.insert(
+        "monitoring.flow_gateway_desc",
+        "OpenAI 兼容入口识别 node: 模型并创建请求。",
+    );
+    m.insert("monitoring.flow_queue", "任务入队");
+    m.insert(
+        "monitoring.flow_queue_desc",
+        "请求写入 node_tasks，等待匹配模型的节点领取。",
+    );
+    m.insert("monitoring.flow_node", "节点执行");
+    m.insert(
+        "monitoring.flow_node_desc",
+        "节点通过 poll 领取 lease，执行后 complete 回传。",
+    );
+    m.insert("monitoring.flow_usage", "用量落账");
+    m.insert(
+        "monitoring.flow_usage_desc",
+        "成功响应关联 usage_logs，用于账单和审计。",
+    );
+    m.insert("monitoring.health_title", "节点健康");
+    m.insert("monitoring.no_nodes", "暂无节点健康数据");
+    m.insert("monitoring.active", "活跃");
+    m.insert("monitoring.succeeded", "成功");
+    m.insert("monitoring.failed", "失败");
+    m.insert("monitoring.traces_title", "最近追踪");
+    m.insert("monitoring.no_traces", "暂无 gateway/node 追踪记录");
+    m.insert("monitoring.records_title", "追踪明细");
+    m.insert("monitoring.request", "请求");
+    m.insert("monitoring.node", "节点");
+    m.insert("monitoring.duration", "耗时");
+    m.insert("monitoring.tokens", "Tokens");
+    m.insert("monitoring.queued_at", "入队时间");
+    m.insert("monitoring.task", "任务");
+    m.insert("monitoring.lease", "租约");
+    m.insert("monitoring.stage_queued", "入队");
+    m.insert("monitoring.stage_claimed", "领取");
+    m.insert("monitoring.stage_finished", "完成");
+    m.insert("monitoring.stage_usage", "用量");
+    m.insert("monitoring.submissions", "提交");
+    m.insert("monitoring.amount", "金额");
+    m.insert("monitoring.total_usage_logs", "用量日志");
+    m.insert("monitoring.total_node_tasks", "节点任务");
+    m.insert("monitoring.failed_tasks", "异常任务");
     m.insert("users.subtitle", "查看和管理平台所有注册用户");
     m.insert("users.search_placeholder", "搜索邮箱或用户名...");
     m.insert("users.empty", "暂无用户数据");

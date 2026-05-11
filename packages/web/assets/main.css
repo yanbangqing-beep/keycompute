@@ -2521,6 +2521,164 @@ select.form-input:focus {
   font-size: 13px;
 }
 
+.monitoring-hero-row {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 20px 24px 0;
+  margin-bottom: 18px;
+}
+
+.monitoring-page .section > .stats-grid {
+  padding: 0 24px 24px;
+}
+
+.monitoring-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+  gap: 16px;
+}
+
+.monitoring-flow,
+.monitoring-health-list,
+.monitoring-trace-list {
+  padding: 18px;
+}
+
+.monitoring-flow {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 12px;
+}
+
+.monitoring-flow-step,
+.monitoring-node-card,
+.monitoring-trace-card {
+  min-width: 0;
+  background: color-mix(in srgb, var(--bg-card) 84%, var(--bg-primary));
+  border: 1px solid var(--border-color);
+  border-radius: 10px;
+}
+
+.monitoring-flow-step {
+  position: relative;
+  padding: 16px;
+}
+
+.monitoring-flow-dot,
+.monitoring-stage-dot {
+  display: block;
+  width: 8px;
+  height: 8px;
+  margin-bottom: 12px;
+  background: var(--color-primary);
+  border-radius: 999px;
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.monitoring-flow-label,
+.monitoring-node-name,
+.monitoring-trace-title,
+.monitoring-stage-label {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0;
+}
+
+.monitoring-flow-desc,
+.monitoring-node-meta,
+.monitoring-trace-meta,
+.monitoring-stage-value {
+  margin: 6px 0 0;
+  color: var(--text-secondary);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-wrap: anywhere;
+}
+
+.monitoring-health-list,
+.monitoring-trace-list {
+  display: grid;
+  gap: 12px;
+}
+
+.monitoring-node-card {
+  padding: 14px;
+}
+
+.monitoring-node-head,
+.monitoring-trace-head,
+.monitoring-trace-footer {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.monitoring-node-stats,
+.monitoring-trace-footer {
+  flex-wrap: wrap;
+  margin-top: 12px;
+  color: var(--text-secondary);
+  font-size: 12px;
+}
+
+.monitoring-node-stats {
+  display: flex;
+  gap: 10px;
+}
+
+.monitoring-trace-card {
+  padding: 16px;
+}
+
+.monitoring-trace-title {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px;
+}
+
+.monitoring-trace-steps {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin-top: 16px;
+}
+
+.monitoring-trace-stage {
+  padding: 12px;
+  background: color-mix(in srgb, var(--bg-card) 76%, var(--bg-primary));
+  border: 1px solid var(--border-color);
+  border-radius: 8px;
+}
+
+.monitoring-trace-stage .monitoring-stage-dot {
+  background: var(--text-tertiary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--text-tertiary) 10%, transparent);
+}
+
+.monitoring-trace-stage.active .monitoring-stage-dot {
+  background: var(--color-primary);
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--color-primary) 14%, transparent);
+}
+
+.monitoring-summary-line {
+  padding: 0 2px 8px;
+  font-size: 12px;
+}
+
+@media (max-width: 1100px) {
+  .monitoring-grid,
+  .monitoring-flow,
+  .monitoring-trace-steps {
+    grid-template-columns: 1fr;
+  }
+}
+
 .distribution-copy-value {
   display: block;
   width: 100%;
