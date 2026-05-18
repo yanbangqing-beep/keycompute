@@ -187,7 +187,7 @@ services:
       - keycompute-public
       - keycompute-internal  # Nginx 需要访问 keycompute-server，必须加入内部网络
     healthcheck:
-      test: ["CMD", "wget", "-qO-", "http://localhost/"]
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/"]
       interval: 30s
       timeout: 5s
       retries: 3

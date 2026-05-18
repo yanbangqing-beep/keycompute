@@ -7,6 +7,21 @@
 # ─────────────────────────────────────────────────────────────────────────────
 FROM rust:1.92.0-bookworm AS builder
 
+# Use a regional Debian mirror to avoid very slow package index downloads in local builds.
+RUN sed -i \
+    -e 's|http://deb.debian.org/debian|http://mirrors.aliyun.com/debian|g' \
+    -e 's|http://security.debian.org/debian-security|http://mirrors.aliyun.com/debian-security|g' \
+    /etc/apt/sources.list.d/debian.sources
+
+RUN mkdir -p /usr/local/cargo && printf '%s\n' \
+    '[source.crates-io]' \
+    'replace-with = "rsproxy-sparse"' \
+    '[source.rsproxy-sparse]' \
+    'registry = "sparse+https://rsproxy.cn/index/"' \
+    '[net]' \
+    'git-fetch-with-cli = true' \
+    > /usr/local/cargo/config.toml
+
 # 安装构建依赖
 RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config \
@@ -95,6 +110,12 @@ RUN cargo build --release -p keycompute-server --features redis
 # 阶段 2：runtime — 最小化运行时镜像
 # ─────────────────────────────────────────────────────────────────────────────
 FROM debian:bookworm-slim AS runtime
+
+# Use a regional Debian mirror to avoid very slow package index downloads in local builds.
+RUN sed -i \
+    -e 's|http://deb.debian.org/debian|http://mirrors.aliyun.com/debian|g' \
+    -e 's|http://security.debian.org/debian-security|http://mirrors.aliyun.com/debian-security|g' \
+    /etc/apt/sources.list.d/debian.sources
 
 # 安装运行时依赖
 RUN apt-get update && apt-get install -y --no-install-recommends \

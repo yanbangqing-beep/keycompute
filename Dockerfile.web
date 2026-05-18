@@ -18,6 +18,24 @@
 # ─────────────────────────────────────────────────────────────────────────────
 FROM rust:1.92.0-bookworm AS wasm-builder
 
+# Use a regional Debian mirror to avoid very slow package index downloads in local builds.
+RUN sed -i \
+    -e 's|http://deb.debian.org/debian|http://mirrors.aliyun.com/debian|g' \
+    -e 's|http://security.debian.org/debian-security|http://mirrors.aliyun.com/debian-security|g' \
+    /etc/apt/sources.list.d/debian.sources
+
+RUN mkdir -p /usr/local/cargo && printf '%s\n' \
+    '[source.crates-io]' \
+    'replace-with = "rsproxy-sparse"' \
+    '[source.rsproxy-sparse]' \
+    'registry = "sparse+https://rsproxy.cn/index/"' \
+    '[net]' \
+    'git-fetch-with-cli = true' \
+    > /usr/local/cargo/config.toml
+
+ENV RUSTUP_DIST_SERVER=https://rsproxy.cn
+ENV RUSTUP_UPDATE_ROOT=https://rsproxy.cn/rustup
+
 # 安装系统依赖
 RUN apt-get update && apt-get install -y --no-install-recommends \
     pkg-config \
@@ -52,14 +70,14 @@ COPY crates/ crates/
 # 预先下载依赖，避免 dx build 时 cargo metadata 网络等待问题
 RUN cargo fetch
 
-# 编译前端（生产模式，在工作区根目录执行）
+# 编译前端（在工作区根目录执行）
 # dx build 产物输出到工作区根目录的 dist/ 下（即 /app/dist）
 # --platform web 显式指定平台，Docker/CI 无图形环境下避免平台推断错误
-# DX_SKIP_WASM_OPT=true 跳过 wasm-opt 下载（避免 GitHub 连接超时）
+# 非 release 构建避免 dx 在受限网络里从 GitHub 下载 wasm-opt。
 # API_BASE_URL 为空字符串，使用相对路径，通过 Nginx 反向代理访问后端
-ENV DX_SKIP_WASM_OPT=true
+ENV NO_DOWNLOADS=1
 ENV API_BASE_URL=""
-RUN dx build --release --package web --platform web
+RUN dx build --package web --platform web
 
 # ─────────────────────────────────────────────────────────────────────────────
 # 阶段 2：runtime — Nginx 静态文件托管
@@ -73,16 +91,16 @@ RUN rm -f /etc/nginx/conf.d/default.conf
 COPY nginx/nginx.conf /etc/nginx/nginx.conf
 
 # 复制 dx build 产物到 Nginx 静态目录
-# dx build --platform web 产物路径为：target/dx/<package_name>/release/web/public/
+# dx build --platform web 产物路径为：target/dx/<package_name>/debug/web/public/
 # package_name 来自 packages/web/Cargo.toml 中 [package].name = "web"
-COPY --from=wasm-builder /app/target/dx/web/release/web/public /usr/share/nginx/html
+COPY --from=wasm-builder /app/target/dx/web/debug/web/public /usr/share/nginx/html
 
 # Nginx 默认端口
 EXPOSE 80
 
 # 健康检查
 HEALTHCHECK --interval=30s --timeout=5s --start-period=10s --retries=3 \
-    CMD wget -qO- http://localhost/health.txt 2>/dev/null || \
-        wget -qO- http://localhost/ 2>/dev/null | grep -q "html" || exit 1
+    CMD wget -qO- http://127.0.0.1/health.txt 2>/dev/null || \
+        wget -qO- http://127.0.0.1/ 2>/dev/null | grep -q "html" || exit 1
 
 CMD ["nginx", "-g", "daemon off;"]
