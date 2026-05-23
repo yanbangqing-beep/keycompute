@@ -76,7 +76,18 @@ pub async fn get_monitoring_overview(
             (SELECT COUNT(*) FROM node_tasks WHERE status IN ('queued', 'leased'))::BIGINT AS active_node_tasks,
             (SELECT COUNT(*) FROM node_tasks WHERE status = 'succeeded')::BIGINT AS succeeded_node_tasks,
             (SELECT COUNT(*) FROM node_tasks WHERE status IN ('failed', 'expired'))::BIGINT AS failed_node_tasks,
-            (SELECT COUNT(*) FROM nodes WHERE status = 'online')::BIGINT AS online_nodes,
+            (
+                SELECT COUNT(*)
+                FROM nodes n
+                WHERE n.status = 'online'
+                  AND EXISTS (
+                      SELECT 1
+                      FROM node_sessions ns
+                      WHERE ns.node_id = n.id
+                        AND ns.revoked_at IS NULL
+                        AND ns.expires_at > NOW()
+                  )
+            )::BIGINT AS online_nodes,
             (
                 SELECT AVG(EXTRACT(EPOCH FROM (finished_at - queued_at)) * 1000)::BIGINT
                 FROM node_tasks
@@ -134,7 +145,14 @@ pub async fn get_monitoring_overview(
         SELECT
             n.id,
             n.display_name,
-            n.status,
+            CASE
+                WHEN n.status = 'excluded' THEN 'excluded'
+                WHEN n.status = 'online'
+                  AND latest_session.revoked_at IS NULL
+                  AND latest_session.expires_at > NOW()
+                THEN 'online'
+                ELSE 'offline'
+            END AS status,
             COALESCE(latest_session.accepted_models_json, '[]'::jsonb) AS accepted_models_json,
             n.last_heartbeat_at,
             COUNT(nt.id) FILTER (WHERE nt.status IN ('queued', 'leased'))::BIGINT AS active_tasks,
@@ -142,14 +160,14 @@ pub async fn get_monitoring_overview(
             COUNT(nt.id) FILTER (WHERE nt.status IN ('failed', 'expired'))::BIGINT AS failed_tasks
         FROM nodes n
         LEFT JOIN LATERAL (
-            SELECT accepted_models_json
+            SELECT accepted_models_json, expires_at, revoked_at
             FROM node_sessions ns
             WHERE ns.node_id = n.id
             ORDER BY ns.last_seen_at DESC
             LIMIT 1
         ) latest_session ON TRUE
         LEFT JOIN node_tasks nt ON nt.assigned_node_id = n.id
-        GROUP BY n.id, latest_session.accepted_models_json
+        GROUP BY n.id, latest_session.accepted_models_json, latest_session.expires_at, latest_session.revoked_at
         ORDER BY n.last_heartbeat_at DESC NULLS LAST, n.updated_at DESC
         LIMIT 20
         "#,

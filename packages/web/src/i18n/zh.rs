@@ -212,6 +212,8 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("api_keys.models_desc_suffix", " 参数使用");
     m.insert("api_keys.default_model", "默认");
     m.insert("api_keys.more_models", "个更多模型");
+    m.insert("api_keys.no_available_models", "暂无可用模型");
+    m.insert("api_keys.configure_channel_first", "请先配置渠道");
     m.insert(
         "api_keys.quick_example",
         "2. 快速使用示例（可直接复制使用）",
@@ -242,6 +244,10 @@ pub static ZH: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert(
         "api_keys.example_note_suffix",
         " 的值为左侧列表中的任一模型即可。",
+    );
+    m.insert(
+        "api_keys.no_models_example_note",
+        "当前没有已启用渠道提供模型。请先在账号管理中配置渠道 API Key 和模型后再调用。",
     );
     m.insert("api_keys.close_saved", "我已记录，关闭");
     m.insert("api_keys.create_title", "创建 API Key");

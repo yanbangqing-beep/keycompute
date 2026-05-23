@@ -236,6 +236,11 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert("api_keys.models_desc_suffix", " parameter in requests");
     m.insert("api_keys.default_model", "Default");
     m.insert("api_keys.more_models", "more models");
+    m.insert("api_keys.no_available_models", "No available models");
+    m.insert(
+        "api_keys.configure_channel_first",
+        "Configure a channel first",
+    );
     m.insert(
         "api_keys.quick_example",
         "2. Quick start example, ready to copy",
@@ -266,6 +271,10 @@ pub static EN: LazyLock<HashMap<&'static str, &'static str>> = LazyLock::new(|| 
     m.insert(
         "api_keys.example_note_suffix",
         " to any model from the list on the left.",
+    );
+    m.insert(
+        "api_keys.no_models_example_note",
+        "No enabled channel currently provides models. Configure a channel API key and models in Accounts before making requests.",
     );
     m.insert("api_keys.close_saved", "Saved, close");
     m.insert("api_keys.create_title", "Create API Key");

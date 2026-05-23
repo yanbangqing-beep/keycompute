@@ -862,18 +862,18 @@ pub async fn list_models(State(state): State<AppState>) -> Result<Json<ListModel
     // 尝试从数据库获取模型列表
     if let Some(pool) = state.pool.as_ref() {
         // 查询所有启用的账号（不限制 tenant_id，使用系统级查询）
-        if let Ok(accounts) = Account::find_enabled_all(pool).await {
-            for account in accounts {
-                for model in account.models_supported {
-                    model_set.insert(model.clone());
-                    provider_map.insert(model, account.provider.clone());
-                }
+        let accounts = Account::find_enabled_all(pool)
+            .await
+            .map_err(|e| ApiError::Internal(format!("Failed to query accounts: {}", e)))?;
+
+        for account in accounts {
+            for model in account.models_supported {
+                model_set.insert(model.clone());
+                provider_map.insert(model, account.provider.clone());
             }
         }
-    }
-
-    // 如果数据库中没有模型，使用默认模型列表（仅保留一个示例模型）
-    if model_set.is_empty() {
+    } else if model_set.is_empty() {
+        // 无数据库状态下保留一个占位模型，便于轻量测试和无 DB 启动场景。
         model_set.insert("model-empty".to_string());
 
         // 使用 provideraccount 计费维度

@@ -74,8 +74,26 @@ pub async fn get_node_gateway_overview(
         r#"
         SELECT
             COUNT(*)::BIGINT AS total,
-            COUNT(*) FILTER (WHERE status = 'online')::BIGINT AS online,
-            COUNT(*) FILTER (WHERE status = 'offline')::BIGINT AS offline,
+            COUNT(*) FILTER (
+                WHERE status = 'online'
+                  AND EXISTS (
+                      SELECT 1
+                      FROM node_sessions ns
+                      WHERE ns.node_id = nodes.id
+                        AND ns.revoked_at IS NULL
+                        AND ns.expires_at > NOW()
+                  )
+            )::BIGINT AS online,
+            COUNT(*) FILTER (
+                WHERE status != 'excluded'
+                  AND NOT EXISTS (
+                      SELECT 1
+                      FROM node_sessions ns
+                      WHERE ns.node_id = nodes.id
+                        AND ns.revoked_at IS NULL
+                        AND ns.expires_at > NOW()
+                  )
+            )::BIGINT AS offline,
             COUNT(*) FILTER (WHERE status = 'excluded')::BIGINT AS excluded
         FROM nodes
         "#,
@@ -106,7 +124,14 @@ pub async fn get_node_gateway_overview(
             n.id,
             n.display_name,
             n.client_instance_id,
-            n.status,
+            CASE
+                WHEN n.status = 'excluded' THEN 'excluded'
+                WHEN n.status = 'online'
+                  AND latest_session.revoked_at IS NULL
+                  AND latest_session.expires_at > NOW()
+                THEN 'online'
+                ELSE 'offline'
+            END AS status,
             COALESCE(latest_session.accepted_models_json, '[]'::jsonb) AS accepted_models_json,
             n.consecutive_failure_count,
             n.failure_threshold,
@@ -114,7 +139,7 @@ pub async fn get_node_gateway_overview(
             n.updated_at
         FROM nodes n
         LEFT JOIN LATERAL (
-            SELECT accepted_models_json
+            SELECT accepted_models_json, expires_at, revoked_at
             FROM node_sessions ns
             WHERE ns.node_id = n.id
             ORDER BY ns.last_seen_at DESC

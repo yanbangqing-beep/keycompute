@@ -160,7 +160,7 @@ pub fn ApiKeyList() -> Element {
                     // 同域部署时从浏览器地址解析完整 origin，避免示例里只显示相对路径 /v1
                     let api_url = crate::services::api_client::public_openai_api_base_url();
 
-                    let mut available_models = models()
+                    let available_models = models()
                         .flatten()
                         .map(|m| {
                             let mut data = m.data;
@@ -173,19 +173,10 @@ pub fn ApiKeyList() -> Element {
                         })
                         .unwrap_or_default();
 
-                    if available_models.is_empty() {
-                        available_models = vec![client_api::api::openai::ModelInfo {
-                            id: "deepseek-chat".to_string(),
-                            object: "model".to_string(),
-                            created: 0,
-                            owned_by: "deepseek".to_string(),
-                        }];
-                    }
-
                     let sample_model = available_models
                         .first()
                         .map(|model| model.id.clone())
-                        .unwrap_or_else(|| "deepseek-chat".to_string());
+                        .unwrap_or_else(|| "model-id".to_string());
 
                     let selected_tab = example_tab();
                     let env_text = format!(
@@ -273,15 +264,22 @@ console.log(response.choices[0].message.content);"#,
                                         {i18n.t("api_keys.models_desc_suffix")}
                                     }
                                     div { class: "kc-api-model-list",
-                                        for (idx, model) in available_models.iter().take(6).enumerate() {
+                                        if available_models.is_empty() {
                                             div { class: "kc-api-model-row",
-                                                span { class: "kc-api-model-name", "{model.id}" }
-                                                span {
-                                                    class: if idx == 0 { "kc-api-model-badge is-default" } else { "kc-api-model-badge" },
-                                                    if idx == 0 {
-                                                        {i18n.t("api_keys.default_model")}
-                                                    } else {
-                                                        "{model.owned_by}"
+                                                span { class: "kc-api-model-name", {i18n.t("api_keys.no_available_models")} }
+                                                span { class: "kc-api-model-badge", {i18n.t("api_keys.configure_channel_first")} }
+                                            }
+                                        } else {
+                                            for (idx, model) in available_models.iter().take(6).enumerate() {
+                                                div { class: "kc-api-model-row",
+                                                    span { class: "kc-api-model-name", "{model.id}" }
+                                                    span {
+                                                        class: if idx == 0 { "kc-api-model-badge is-default" } else { "kc-api-model-badge" },
+                                                        if idx == 0 {
+                                                            {i18n.t("api_keys.default_model")}
+                                                        } else {
+                                                            "{model.owned_by}"
+                                                        }
                                                     }
                                                 }
                                             }
@@ -358,9 +356,13 @@ console.log(response.choices[0].message.content);"#,
                                         }
                                     }
                                     p { class: "kc-api-secret-note",
-                                        {i18n.t("api_keys.example_note_prefix")}
-                                        code { "API_MODEL" }
-                                        {i18n.t("api_keys.example_note_suffix")}
+                                        if available_models.is_empty() {
+                                            {i18n.t("api_keys.no_models_example_note")}
+                                        } else {
+                                            {i18n.t("api_keys.example_note_prefix")}
+                                            code { "API_MODEL" }
+                                            {i18n.t("api_keys.example_note_suffix")}
+                                        }
                                     }
                                 }
                             }

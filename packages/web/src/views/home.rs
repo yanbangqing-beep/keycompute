@@ -1,4 +1,5 @@
 use dioxus::prelude::*;
+use gloo_timers::future::TimeoutFuture;
 
 use crate::hooks::use_i18n::use_i18n;
 use crate::i18n::{I18n, Lang};
@@ -9,6 +10,9 @@ use crate::stores::auth_store::AuthStore;
 use crate::stores::user_store::{UserInfo, UserStore};
 use ui::components::modal::Modal;
 
+const FORGOT_PASSWORD_IDENTITY_ERROR: &str = "邮箱地址或用户名错误，无法发送重置密码链接";
+const FORGOT_PASSWORD_ERROR_COOLDOWN_SECS: u32 = 30;
+
 /// 首页组件 - 现代化自适应设计
 #[component]
 pub fn Home() -> Element {
@@ -17,6 +21,7 @@ pub fn Home() -> Element {
     // 弹窗状态管理
     let mut show_login_modal = use_signal(|| false);
     let mut show_register_modal = use_signal(|| false);
+    let mut show_forgot_password_modal = use_signal(|| false);
 
     // 主题状态
     let mut theme = use_context::<Signal<String>>();
@@ -478,6 +483,10 @@ pub fn Home() -> Element {
                     show_login_modal.set(false);
                     show_register_modal.set(true);
                 },
+                on_switch_to_forgot_password: move |_| {
+                    show_login_modal.set(false);
+                    show_forgot_password_modal.set(true);
+                },
             }
 
             // 注册弹窗
@@ -486,6 +495,16 @@ pub fn Home() -> Element {
                 onclose: move |_| show_register_modal.set(false),
                 on_switch_to_login: move |_| {
                     show_register_modal.set(false);
+                    show_login_modal.set(true);
+                },
+            }
+
+            // 忘记密码弹窗
+            ForgotPasswordModal {
+                open: show_forgot_password_modal,
+                onclose: move |_| show_forgot_password_modal.set(false),
+                on_switch_to_login: move |_| {
+                    show_forgot_password_modal.set(false);
                     show_login_modal.set(true);
                 },
             }
@@ -499,6 +518,7 @@ fn LoginModal(
     open: ReadSignal<bool>,
     onclose: EventHandler<()>,
     on_switch_to_register: EventHandler<()>,
+    on_switch_to_forgot_password: EventHandler<()>,
 ) -> Element {
     let i18n = use_i18n();
     let mut email = use_signal(String::new);
@@ -648,10 +668,7 @@ fn LoginModal(
                         button {
                             class: "kc-auth-link-btn",
                             r#type: "button",
-                            onclick: move |_| {
-                                onclose.call(());
-                                nav.push(Route::ForgotPassword {});
-                            },
+                            onclick: move |_| on_switch_to_forgot_password.call(()),
                             "{t_forgot_password}"
                         }
                     }
@@ -949,6 +966,176 @@ fn RegisterModal(
             }
         }
     }
+}
+
+/// 忘记密码弹窗组件
+#[component]
+pub fn ForgotPasswordModal(
+    open: ReadSignal<bool>,
+    onclose: EventHandler<()>,
+    on_switch_to_login: EventHandler<()>,
+) -> Element {
+    let i18n = use_i18n();
+    let mut name = use_signal(String::new);
+    let mut email = use_signal(String::new);
+    let mut loading = use_signal(|| false);
+    let cooldown_seconds = use_signal(|| 0u32);
+    let mut sent = use_signal(|| false);
+    let mut error_msg = use_signal(|| Option::<String>::None);
+
+    // 弹窗每次打开时重置状态
+    use_effect(move || {
+        if open() {
+            name.set(String::new());
+            email.set(String::new());
+            loading.set(false);
+            sent.set(false);
+            error_msg.set(None);
+        }
+    });
+
+    let t_title = i18n.t("auth.reset_password");
+    let t_subtitle = i18n.t("auth.reset_subtitle");
+    let t_username = i18n.t("auth.username");
+    let t_username_placeholder = i18n.t("auth.reset_username_placeholder");
+    let t_email = i18n.t("auth.email");
+    let t_email_placeholder = i18n.t("auth.reset_email_placeholder");
+    let t_enter_username = i18n.t("auth.enter_username");
+    let t_enter_email = i18n.t("auth.enter_email");
+    let t_sending = i18n.t("auth.sending");
+    let t_cooldown_retry = i18n.t("auth.cooldown_retry");
+    let t_send_reset_link = i18n.t("auth.send_reset_link");
+    let t_reset_sent = i18n.t("auth.reset_sent");
+    let t_back_to_login = i18n.t("auth.back_to_login");
+
+    let on_submit = move |evt: Event<FormData>| {
+        evt.prevent_default();
+        if loading() || cooldown_seconds() > 0 {
+            return;
+        }
+        if name().trim().is_empty() {
+            error_msg.set(Some(t_enter_username.to_string()));
+            return;
+        }
+        if email().trim().is_empty() {
+            error_msg.set(Some(t_enter_email.to_string()));
+            return;
+        }
+        loading.set(true);
+        error_msg.set(None);
+        let name_val = name();
+        let email_val = email();
+        let cooldown_signal = cooldown_seconds;
+        spawn(async move {
+            match auth_service::forgot_password(&name_val, &email_val).await {
+                Ok(_) => {
+                    sent.set(true);
+                    loading.set(false);
+                }
+                Err(e) => {
+                    let message = user_error_message(&e);
+                    if message == FORGOT_PASSWORD_IDENTITY_ERROR {
+                        start_forgot_password_cooldown(cooldown_signal);
+                    }
+                    error_msg.set(Some(message));
+                    loading.set(false);
+                }
+            }
+        });
+    };
+
+    rsx! {
+        Modal {
+            open,
+            title: t_title.to_string(),
+            onclose,
+            max_width: "420px".to_string(),
+            div {
+                class: "kc-auth-modal",
+                p { class: "kc-auth-modal-subtitle", "{t_subtitle}" }
+
+                if sent() {
+                    div {
+                        class: "kc-auth-success-block",
+                        div { class: "kc-auth-status kc-auth-status-success", "{t_reset_sent}" }
+                        button {
+                            class: "kc-auth-submit-btn",
+                            r#type: "button",
+                            onclick: move |_| on_switch_to_login.call(()),
+                            "{t_back_to_login}"
+                        }
+                    }
+                } else {
+                    if let Some(err) = error_msg() {
+                        div { class: "kc-auth-status kc-auth-status-error", "{err}" }
+                    }
+
+                    form {
+                        onsubmit: on_submit,
+                        div {
+                            class: "kc-auth-form-group",
+                            label { class: "kc-auth-form-label", "{t_username}" }
+                            input {
+                                class: "kc-auth-form-input",
+                                r#type: "text",
+                                placeholder: "{t_username_placeholder}",
+                                value: "{name}",
+                                oninput: move |e| name.set(e.value()),
+                            }
+                        }
+
+                        div {
+                            class: "kc-auth-form-group",
+                            label { class: "kc-auth-form-label", "{t_email}" }
+                            input {
+                                class: "kc-auth-form-input",
+                                r#type: "email",
+                                placeholder: "{t_email_placeholder}",
+                                value: "{email}",
+                                oninput: move |e| email.set(e.value()),
+                            }
+                        }
+
+                        button {
+                            class: "kc-auth-submit-btn",
+                            r#type: "submit",
+                            disabled: loading() || cooldown_seconds() > 0,
+                            if loading() {
+                                span { class: "kc-auth-spinner" }
+                                " {t_sending}"
+                            } else if cooldown_seconds() > 0 {
+                                {format!("{} ({}s)", t_cooldown_retry, cooldown_seconds())}
+                            } else {
+                                "{t_send_reset_link}"
+                            }
+                        }
+                    }
+                }
+
+                div {
+                    class: "kc-auth-footer",
+                    button {
+                        class: "kc-auth-link-btn kc-auth-link-btn-primary",
+                        r#type: "button",
+                        onclick: move |_| on_switch_to_login.call(()),
+                        "{t_back_to_login}"
+                    }
+                }
+            }
+        }
+    }
+}
+
+fn start_forgot_password_cooldown(mut cooldown_seconds: Signal<u32>) {
+    cooldown_seconds.set(FORGOT_PASSWORD_ERROR_COOLDOWN_SECS);
+    spawn(async move {
+        let mut remaining = FORGOT_PASSWORD_ERROR_COOLDOWN_SECS;
+        while remaining > 0 {
+            TimeoutFuture::new(1_000).await;
+            remaining -= 1;
+            cooldown_seconds.set(remaining);
+        }
+    });
 }
 
 #[cfg(target_arch = "wasm32")]
