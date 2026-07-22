@@ -1,5 +1,6 @@
 use client_api::error::ClientError;
 use dioxus::prelude::*;
+use ui::icons::IconCopy;
 
 use crate::hooks::use_i18n::use_i18n;
 use crate::router::Route;
@@ -10,7 +11,7 @@ use crate::services::{
 use crate::stores::{
     auth_store::AuthStore, public_settings_store::PublicSettingsStore, ui_store::UiStore,
 };
-use crate::utils::on_copy_toast;
+use crate::utils::on_copy;
 use crate::utils::time::format_time;
 
 fn is_distribution_disabled_error<T>(result: &Option<Result<T, ClientError>>) -> bool {
@@ -107,17 +108,21 @@ fn DistributionOverviewContent() -> Element {
         Some(Ok(ref e)) => e.referral_count.to_string(),
         _ => "—".to_string(),
     };
-    let code_text = match referral_code() {
-        Some(Ok(ref r)) => r.referral_code.clone(),
-        Some(Err(ref e)) => user_error_message(e),
-        None => i18n.t("table.loading").to_string(),
-    };
     let invite_link = match referral_code() {
         Some(Ok(ref r)) => r.referral_link.clone(),
         _ => String::new(),
     };
+    let invite_status = match referral_code() {
+        Some(Ok(_)) => None,
+        Some(Err(ref e)) => Some(user_error_message(e)),
+        None => Some(i18n.t("table.loading").to_string()),
+    };
     let invite_link_text = invite_link.clone();
-    let copied_text = i18n.t("common.copied");
+    let invite_link_copy = invite_link.clone();
+    let copied = use_signal(|| false);
+    let copied_label = i18n.t("api_keys.copied");
+    let copy_label = i18n.t("api_keys.copy");
+    let copy_hint = i18n.t("api_keys.copy_hint");
     let copy_manual_hint = i18n.t("common.copy_manual_hint");
     let distribution_disabled = is_distribution_disabled_error(&earnings())
         || is_distribution_disabled_error(&referral_code())
@@ -169,33 +174,40 @@ fn DistributionOverviewContent() -> Element {
                     }
                 }
 
-                // 推荐码
+                // 邀请链接（替代推荐码展示）
                 div { class: "card",
                     div { class: "card-header",
-                        h3 { class: "card-title", {i18n.t("distribution.my_referral_code")} }
+                        h3 { class: "card-title", {i18n.t("distribution.invite_link")} }
                     }
-                    div { class: "card-body",
-                        div { class: "info-grid",
-                            div { class: "info-item",
-                                span { class: "info-label", {i18n.t("distribution.referral_code")} }
-                                span { class: "info-value",
-                                    code { "{code_text}" }
+                    div { class: "card-body distribution-invite-copy",
+                        if let Some(status) = invite_status {
+                            span { class: "info-value", "{status}" }
+                        } else if !invite_link.is_empty() {
+                            div { class: "kc-api-copy-block",
+                                pre {
+                                    class: if copied() { "kc-api-example copied" } else { "kc-api-example" },
+                                    title: if copied() { copied_label } else { copy_hint },
+                                    "{invite_link_text}"
                                 }
-                            }
-                            if !invite_link.is_empty() {
-                                div { class: "info-item",
-                                    span { class: "info-label", {i18n.t("distribution.invite_link")} }
-                                    span { class: "info-value",
-                                        button {
-                                            class: "distribution-copy-value",
-                                            r#type: "button",
-                                            title: "{copied_text}",
-                                            onclick: on_copy_toast(invite_link_text.clone(), copied_text, copy_manual_hint, ui_store),
-                                            "{invite_link_text}"
-                                        }
+                                button {
+                                    class: "kc-api-copy-button",
+                                    r#type: "button",
+                                    onclick: on_copy(
+                                        invite_link_copy.clone(),
+                                        copy_manual_hint.to_string(),
+                                        ui_store,
+                                        copied,
+                                    ),
+                                    IconCopy { size: 15 }
+                                    if copied() {
+                                        {copied_label}
+                                    } else {
+                                        {copy_label}
                                     }
                                 }
                             }
+                        } else {
+                            span { class: "info-value", "—" }
                         }
                     }
                 }

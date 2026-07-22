@@ -3384,20 +3384,26 @@ select.form-input:focus {
   }
 }
 
-.distribution-copy-value {
-  display: block;
-  width: 100%;
-  padding: 0;
-  color: inherit;
-  font: inherit;
-  text-align: left;
-  word-break: break-word;
-  background: transparent;
-  border: 0;
+/* 邀请链接：与 API Key 快速使用示例一致的独立复制按钮 */
+.distribution-invite-copy .kc-api-copy-block {
+  margin-top: 0;
 }
 
-.distribution-copy-value:hover {
-  color: var(--color-primary, #2563eb);
+.distribution-invite-copy .kc-api-example {
+  min-height: 44px;
+  padding: 16px 88px 16px 18px;
+  font-family: var(--font-mono, "SFMono-Regular", Consolas, monospace);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: default;
+  background: rgba(5, 10, 20, 0.64);
+  border: 1px solid var(--border-color);
+  border-radius: 12px;
+}
+
+.distribution-invite-copy .kc-api-copy-button {
+  top: 12px;
+  right: 12px;
 }
 
 .setting-input-row {
